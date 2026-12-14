@@ -8,7 +8,7 @@ title: ""
 
 # **Biography** 
 
-My name is pronounced [Tzi-Teng Young]. I am a PhD student in the [PLSE Group](https://scs.gatech.edu/programming-languages-software-engineering) at **[Georgia Institute of Technology (GT)](https://www.gatech.edu/)** since 2021. I'm fortunate to be advised by Prof. [**Vivek Sarkar** ](https://vsarkar.cc.gatech.edu/), John P. Imlay, Jr. Dean of the College of Computing. My current research areas are **compilers** and **formal verification (software correctness)**.
+My name is pronounced [Tzi-Teng Young]. I am a PhD candidate in the [PLSE Group](https://scs.gatech.edu/programming-languages-software-engineering) at **[Georgia Institute of Technology (GT)](https://www.gatech.edu/)** since 2021. I'm fortunate to be advised by Prof. [**Vivek Sarkar** ](https://vsarkar.cc.gatech.edu/), John P. Imlay, Jr. Dean of the College of Computing. My current research areas are **compilers** and **formal verification (software correctness)**.
 
 I also completed a total of one year of industry internships during my PhD: 
 
