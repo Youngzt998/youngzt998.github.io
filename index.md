@@ -8,11 +8,11 @@ title: ""
 
 # **Biography** 
 
-My name is pronounced [Tzi-Teng Young]. I am a PhD candidate in the [PLSE Group](https://scs.gatech.edu/programming-languages-software-engineering) at **[Georgia Institute of Technology (GT)](https://www.gatech.edu/)** since 2021. I'm fortunate to be advised by Prof. [**Vivek Sarkar** ](https://vsarkar.cc.gatech.edu/), John P. Imlay, Jr. Dean of the College of Computing. My current research areas are **compilers** and **formal verification (software correctness)**.
+My name is pronounced [Tzi-Teng Young]. I am a PhD candidate in the [PLSE Group](https://scs.gatech.edu/programming-languages-software-engineering) at **[Georgia Institute of Technology (GT)](https://www.gatech.edu/)**. I'm fortunate to be advised by Prof. [**Vivek Sarkar** ](https://vsarkar.cc.gatech.edu/), John P. Imlay, Jr. Dean of the College of Computing. My current research areas are **compilers** and **formal verification (software correctness)**.
 
 I also completed a total of one year of industry internships during my PhD: 
 
-- I worked with the research team lead by Dr. [**Daniel Kröning**](https://www.kroening.com/) and Dr. [**Sean McLaughlin**](https://www.linkedin.com/in/mclaughlins/) at **Amazon Web Services (AWS)**' [Automated Reasoning Group](https://www.amazon.science/research-areas/automated-reasoning) & [Annapurna Labs](https://www.aboutamazon.com/news/aws/take-a-look-inside-the-lab-where-aws-makes-custom-chips), working on realistic compiler for AI Accelerator ([**AWS Neuron**](https://aws.amazon.com/ai/machine-learning/neuron/) & Trainium backend) and their verification using ***[Lean 4](https://github.com/leanprover/lean4) proof assistant***. 
+- I worked with the research team lead by Dr. [**Daniel Kröning**](https://www.kroening.com/) and Dr. [**Sean McLaughlin**](https://www.linkedin.com/in/mclaughlins/) at **Amazon Web Services (AWS)**' [Automated Reasoning Group](https://www.amazon.science/research-areas/automated-reasoning) & [Annapurna Labs](https://www.aboutamazon.com/news/aws/take-a-look-inside-the-lab-where-aws-makes-custom-chips), working on realistic compiler for AI Accelerator (algorithm design for [**AWS Neuron**](https://aws.amazon.com/ai/machine-learning/neuron/) & Trainium backend) and their verification using ***[Lean 4](https://github.com/leanprover/lean4) proof assistant***. 
 
 - I worked with Pytorch & Triton compiler team at **Meta Platforms, Inc.**, contributing to the open source **[Triton](https://github.com/triton-lang/triton)** **tensor language/compiler** and provided both engineering supports on debugging feature and research supports towards numerical correctness aware compiler performance. I'm fortunate to be mentored by excellent staff engineers [**Puyan Lotfi**](https://github.com/plotfi) (2025) and [**Nicholas Riasanovsky**](https://www.linkedin.com/in/njriasanovsky/) (2026).
 
@@ -22,62 +22,35 @@ Here is my **[CV](./cv/CV_ZitengYang.pdf)**, [**LinkedIn**](https://www.linkedin
 
 # **Research**
 
-My current focus (PhD Thesis) is improving methods for **<u>compiler correctness</u>** in different angle, especially using *[formal verification](https://en.wikipedia.org/wiki/Formal_verification)* through *[proof assistant](https://en.wikipedia.org/wiki/Proof_assistant)*. 
+My current focus (PhD Thesis) is improving methods for **<u>compiler correctness</u>** in different angle, especially using *[formal verification](https://en.wikipedia.org/wiki/Formal_verification)* through *[proof assistant](https://en.wikipedia.org/wiki/Proof_assistant)*.
 
-See the detailed open problems including other areas I'm investigating or interested below:
-
-**Formal Verification & Certified Compilation (Primary & Thesis Topic)** 
+**Compiler Correctness for Modern Parallelism(my PhD Thesis)** 
 
 - **[GPU Compiler]** **[Ongoing]** **Compiler Correctness for Tensor Language**
-
 - **[CPU Compiler]** **[[OOPSLA'24](./papers/oopsla24/oopsla24-final.pdf)] Verified Instruction Scheduling**: Achieved **<u>the first ever</u>** <u>fully verified</u> instruction scheduling passes in a formally verified compiler. Further exploration are into verified inter-block scheduling. 
-
-- **[Intern@Amazon] Verification for Realistic AI Accelerator Compilers** 
-
+- **[Intern@Amazon] [Accelerator Compiler] Verification for Realistic AI Accelerator Compilers** 
 - **[Intern@Meta] Performance-aware numerical correctness for GPU kernel compiler**
+- **Q:** How do we ensure *what we proved correct is the correctness we want*, i.e. that the formal semantics specification of C (source language) and assembly/machine language (target language) in CompCert is exactly correct w.r.t. their language design? 
+  - This question is even more significantly necessary after 2026, when  
+  - A: For compiler only, reviewing the code of & testing the behavior of a  [reference interpreter](https://compcert.org/doc/html/compcert.cfrontend.Cexec.html) verified to follow the semantics is all we need ([existing work](https://dl.acm.org/doi/10.1145/2594291.2594334) can be found). The assembly semantics is already proved to simulate the C semantics.
 
-- **Q:** The compiler correctness is defined as *"for any program, if the compiler <u>accept</u> it, the generated program always behaves the same (when source program behaves normal) or better (when source program will trigger error)"*. However, how much can we reason about when the compiler *<u>reject</u>* a program? Such query is non-trivial, because a compilation pass that reject all program can be proved correct under CompCert' s correctness setting.
+- **General Q:** Correct-by-construction verification using proof assistant guarantees total correctness (unbounded) but requires heavy proof work and much harder to scale, while translation validation via bounded model checking of compiler passes like [Alive2](https://dl.acm.org/doi/10.1145/3453483.3454030) is automatic, algorithm independent and works on real-world scenario, but only provide *bounded* guarantee. Should we desire both advantages in one method?
+  - After 2026, the revolution of AI changes too much the way we think of this question
 
-- **Q:** How can undefined behavior (UB) be exploit in a correct-by-construction compiler (e.g. CompCert) like [what LLVM did](https://dl.acm.org/doi/10.1145/3062341.3062343)?
-
-- **Q:** How do we improve the general framework for CompCert to make a parallelizing compilation (e.g. Parallelizing loops in GCC -O3 optimization)
-
-- **Q:** How to implement <u>inter-procedural optimizations</u> in a certified compiler? How far will it be from current general framework? 
-
-- **Q:** How do we ensure *what we proved correct is the correctness we want*, i.e. that the formal semantics specification of C (source language) and assembly/machine language (target language) in CompCert is exactly correct w.r.t. their language design?
-
-  A: Testing the reference [C interpreter](https://compcert.org/doc/html/compcert.cfrontend.Cexec.html) (verified to follow the semantics) is all we need ([existing work](https://dl.acm.org/doi/10.1145/2594291.2594334) can be found). The assembly semantics is already proved to simulate the C semantics.
-
-- **General Q:** Correct-by-construction verification using proof assistant guarantees total correctness but requires heavy proof work and much harder to scale, while translation validation of compiler passes like [Alive2](https://dl.acm.org/doi/10.1145/3453483.3454030) is automatic, algorithm independent and works on real-world scenario, but only find false cases. Should we desire both advantages in one method?
-
-**Parallelism & Concurrency** (secondary, keeping track of latest progress)
-
-- **Data-race problems**
-- **Program Verification with Concurrency**: concurrent separation logic, etc.
-
-**Theory** (only in spare time, only for pleasure)
-
-- **Computability view of Program Verification and Analysis**: How do we establish a theory in computability view for certified programs annotated with its correctness information like [*Dafny*](https://dafny.org/), *[Viper](https://www.pm.inf.ethz.ch/research/viper.html)*, [*VST-A*](https://dl.acm.org/doi/10.1145/3632911), etc. ? Can we conclude any non-trivial new theorems based on such model (computability with human provided information)?
-
-**Undergraduate Research at SJTU**
-
-- **Compiler Correctness for Annotation Verifier** [Corresponding author is [Dr. Qinxiang Cao](https://dblp.org/pid/141/1017.html)]: 
-  
-  I investigated the formal theory of a new idea: compiling programs annotated with verification information ([*annotation verifier*](https://dl.acm.org/doi/10.1145/3632911)) and using them as possible optimization hints. I proposed an extended semantic and verification framework using proof assistant. After I graduated, this expedition was continued by [Hanzhi Liu](https://scholar.google.com/citations?user=hEUk48QAAAAJ), [Yanning Chen](https://lightquantum.me/), etc. to go beyond toy language using my framework. Expecting some publication(s) later.
-  
-- **[[IFAC'20](./papers/IFAC2020/IFAC2020-Final-Full.pdf)] Formal Control Theory (Automata Theory)** [Advised by [Dr. Xiang Yin](http://xiangyin.sjtu.edu.cn/)]: Investigated the supervisory control problem for timed discrete-event systems (TDES) under partial observation where time was considered as a special event of an automata.
 
 # **Publications**
 
 <u>Compiler Correctness:</u>
 
-- Something incoming about compiler verification on GPU 2026 winter or 2027!
+- Something incoming about a fundamental issue of compiler correctness theory!
+
+- Something incoming about compiler verification on GPU tensor compiler 2026 winter or 2027!
 
 - Something incoming about compiler verification on AI accelerator 2026!
 
-- **Ziteng Yang**, Nicholas J. Riasanovsky, Warren Deng, Vivek Sarkar. 2026. Taming Bitwise Behavior in GPU Kernels with Tensor Core: Black-Box Reconstruction, Compiler Enforcement, and Static Verification 
+- (under review) **Ziteng Yang**, Nicholas J. Riasanovsky, Warren Deng, Vivek Sarkar. 2026. Taming Bitwise Behavior in GPU Kernels with Tensor Core: Black-Box Reconstruction, Compiler Enforcement, and Static Verification 
 
-  (under review) [[arXiv](https://arxiv.org/abs/2609.11356)]
+   [[arXiv](https://arxiv.org/abs/2609.11356)]
 
 - **Ziteng Yang**, Jun Shirako, and Vivek Sarkar. 2024. Fully Verified Instruction Scheduling. Proc. ACM Program. Lang. 8, **OOPSLA**2, Article 299 (October 2024), 26 pages.
 
@@ -114,7 +87,7 @@ See the detailed open problems including other areas I'm investigating or intere
 
   - also badminton, confident to say pretty good
 
-- I can play the MOBA E-sport *League of Legend*,  but only ranking Emerald   : ( Galio main! : ) 
+- I can play the MOBA E-sport *League of Legend*,  but only ranking Emerald   : ( 
 
 - Part-time INTP
 
